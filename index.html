@@ -13,32 +13,45 @@
 </head>
 <body>
 <h1>YTV privacy policy</h1>
-<p class="muted">Last updated: 28 November 2026</p>
+<p class="muted">Last updated: 30 November 2026</p>
 
-<p>YTV is a media player for Android TV and Fire TV. It does not include, sell or provide any TV channels, movies, series or other content. You add your own playlist (an M3U link or an Xtream login) from a provider you choose.</p>
+<p>YTV is a media player for Android TV, Fire TV, LG webOS TVs and Samsung (Tizen) TVs. It does not include, sell or provide any TV channels, movies, series or other content. You add your own playlist (an M3U link or an Xtream login) from a provider you choose.</p>
 
 <h2>What YTV stores</h2>
 <p>Everything YTV stores stays on your TV device only:</p>
 <ul>
   <li>the playlist details you enter (link, server address, username and password);</li>
   <li>a copy of your playlist's channel, movie and series lists, and the TV guide, so the app opens quickly;</li>
-  <li>your favourites, watch history and where you stopped watching;</li>
-  <li>your settings, and cached poster images.</li>
+  <li>your playlist account's status and end date, as last reported by your provider;</li>
+  <li>your favourites, likes and dislikes, watch history and where you stopped watching;</li>
+  <li>your profiles, parental PIN, hidden or locked categories and other settings, and cached poster images.</li>
 </ul>
-<p>We (the YTV developer) do not run any server that receives this information. YTV has no user accounts, no advertising, no analytics and no tracking.</p>
+<p>YTV has no user accounts, no advertising, no analytics and no tracking. The only server we (the YTV developer) run is the short-lived phone link described below, and it never receives your details in readable form.</p>
+
+<h2>Adding a playlist from your phone</h2>
+<p>On the Add Playlist screen YTV can show a QR code. Scanning it opens a web page on your phone where you can type your playlist name, server address, username and password, and send them to the TV. This works as follows:</p>
+<ul>
+  <li>The QR code contains a one-time encryption key made by your TV. Your phone encrypts the details with that key before sending them. The key is in the part of the link that browsers never send to a server, so our server only ever handles encrypted data it cannot read.</li>
+  <li>The encrypted details pass through our link server (hosted on Cloudflare Workers at ytv-link.ytvplayer.workers.dev) only so your TV can collect them.</li>
+  <li>They are deleted from the server the moment your TV collects them. Everything about the session is deleted within about a minute after that, or after 5 minutes if the code is never used. Each code works only once.</li>
+  <li>We keep no logs of these sessions and store nothing else about you. Like any website, Cloudflare processes your phone's and TV's internet addresses to deliver the connection, under <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</li>
+</ul>
+<p>You can always type your details on the TV instead and not use the phone link at all.</p>
 
 <h2>Who YTV connects to</h2>
 <ul>
-  <li><strong>Your playlist provider:</strong> YTV connects directly to the server you entered, to download your playlist, guide and artwork, and to play streams. That provider's own privacy policy applies to that connection.</li>
+  <li><strong>Your playlist provider:</strong> YTV connects directly to the server you entered, to download your playlist, guide and artwork, to play streams, and to check your account's status and end date each time YTV opens and when you open Settings. That provider's own privacy policy applies to that connection.</li>
+  <li><strong>Picture sites:</strong> poster and logo images in your playlist are loaded from the addresses your provider lists (often image sites such as TMDB).</li>
+  <li><strong>The YTV phone link:</strong> only while the Add Playlist screen is open, to show the QR code and collect details sent from your phone (see above).</li>
   <li><strong>Guide addresses you enter:</strong> if you add a TV guide (EPG) link, YTV downloads it from that address.</li>
   <li><strong>YouTube:</strong> if you press a Trailer button, the trailer opens in the YouTube app or your web browser, under their own privacy policies.</li>
 </ul>
 
 <h2>Sharing</h2>
-<p>We do not collect, sell or share any personal information, because none of it ever reaches us.</p>
+<p>We do not collect, sell or share any personal information. Your playlist details reach our phone-link server only in encrypted form we cannot read, and are deleted as soon as your TV collects them.</p>
 
 <h2>Deleting your data</h2>
-<p>Delete a playlist in YTV's Settings to remove it and its cached lists, or clear your watch history there. Uninstalling YTV, or clearing its data in your TV's settings, removes everything YTV stored.</p>
+<p>Delete or sign out of a playlist in YTV's Settings to remove it and its cached lists, or clear your watch history there. Uninstalling YTV, or clearing its data in your TV's settings, removes everything YTV stored.</p>
 
 <h2>Children</h2>
 <p>YTV is not directed at children. What can be watched depends entirely on the playlist you add.</p>
